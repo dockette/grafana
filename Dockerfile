@@ -1,4 +1,4 @@
-ARG GRAFANA_VERSION=13.2.3
+ARG GRAFANA_VERSION=13.3.2
 
 FROM grafana/grafana:${GRAFANA_VERSION}
 
@@ -9,28 +9,28 @@ ENV GF_PATHS_PLUGINS=/opt/grafana/plugins
 ENV GF_PLUGINS_PREINSTALL_DISABLED=true
 
 ARG GRAFANA_PLUGINS="\
-    alexanderzobnin-zabbix-app@6.9.1 \
+    alexanderzobnin-zabbix-app@6.12.0 \
     briangann-datatable-panel@2.0.2 \
     briangann-gauge-panel@2.2.0 \
     camptocamp-prometheus-alertmanager-datasource@2.3.1 \
-    grafana-clickhouse-datasource@4.22.1 \
-    grafana-clock-panel@3.2.4 \
-    grafana-exploretraces-app@2.2.1 \
-    grafana-lokiexplore-app@3.0.0 \
-    grafana-metricsdrilldown-app@3.0.0 \
+    grafana-clickhouse-datasource@4.24.0 \
+    grafana-clock-panel@3.2.5 \
+    grafana-exploretraces-app@3.2.0 \
+    grafana-lokiexplore-app@3.2.0 \
+    grafana-metricsdrilldown-app@3.2.0 \
     grafana-polystat-panel@2.1.16 \
-    grafana-pyroscope-app@2.3.1 \
+    grafana-pyroscope-app@3.2.0 \
     jdbranham-diagram-panel@1.10.4 \
-    marcusolsson-csv-datasource@1.0.3 \
-    marcusolsson-json-datasource@1.4.3 \
+    marcusolsson-csv-datasource@1.0.8 \
+    marcusolsson-json-datasource@1.4.5 \
     marcusolsson-static-datasource@6.1.1 \
     marcusolsson-treemap-panel@2.1.1 \
     redis-datasource@2.2.0 \
     simpod-json-datasource@0.6.7 \
     vertamedia-clickhouse-datasource@3.5.0 \
-    victoriametrics-logs-datasource@0.32.0 \
+    victoriametrics-logs-datasource@0.34.0 \
     vonage-status-panel@2.0.4 \
-    yesoreyeram-infinity-datasource@4.1.1 \
+    yesoreyeram-infinity-datasource@4.1.8 \
 "
 
 USER root
