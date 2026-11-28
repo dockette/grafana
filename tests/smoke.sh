@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Smoke test for the image. Usage: IMAGE=dockette/grafana:13.2.3 ./tests/smoke.sh
+# Smoke test for the image. Usage: IMAGE=dockette/grafana:13.3.2 ./tests/smoke.sh
 set -eu
 
 IMAGE="${IMAGE:-dockette/grafana:latest}"
