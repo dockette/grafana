@@ -26,7 +26,7 @@ image installs them at build time. Each plugin has a pinned version.
 - 22 plugins installed at build time, see the table below
 - `GF_PATHS_PLUGINS=/opt/grafana/plugins`: the plugins stay available when you mount a volume on `/var/lib/grafana`
 - `GF_PLUGINS_PREINSTALL_DISABLED=true`: no plugin downloads at start
-- Update checks, usage reporting and the news feed are off
+- No requests to external Grafana servers or Gravatar, see [Configuration](#configuration)
 
 | Plugin | Version |
 |--------|---------|
@@ -62,6 +62,32 @@ docker run -d --name grafana -p 3000:3000 dockette/grafana:13.4.1
 ```
 
 ## Configuration
+
+The image sets these variables. Grafana then works without internet access.
+
+| Variable | Value | Effect | Upstream default |
+|----------|-------|--------|------------------|
+| `GF_ANALYTICS_REPORTING_ENABLED` | `false` | No usage reporting | `true` |
+| `GF_ANALYTICS_CHECK_FOR_UPDATES` | `false` | No check for new Grafana versions | `true` |
+| `GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES` | `false` | No check for new plugin versions | `true` |
+| `GF_NEWS_NEWS_FEED_ENABLED` | `false` | No news feed | `true` |
+| `GF_SECURITY_DISABLE_GRAVATAR` | `true` | No avatars from Gravatar | `false` |
+| `GF_GRAFANA_COM_URL` | `http://127.0.0.1:9` | No requests to grafana.com | `https://grafana.com` |
+| `GF_GRAFANA_COM_API_URL` | `http://127.0.0.1:9/api` | No requests to the grafana.com API | `https://grafana.com/api` |
+| `GF_PLUGINS_PLUGIN_ADMIN_ENABLED` | `false` | No plugin install or update in the UI | `true` |
+| `GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED` | `true` | No download of the plugin signature key | `false` |
+| `GF_SNAPSHOTS_EXTERNAL_ENABLED` | `false` | No publishing of snapshots to raintank.io | `true` |
+| `GF_PLUGINS_PREINSTALL_DISABLED` | `true` | No plugin downloads at start | `false` |
+
+To change a value, set the variable when you start the container. For example, to import dashboards from grafana.com by
+ID:
+
+```sh
+docker run -d -p 3000:3000 \
+  -e GF_GRAFANA_COM_URL=https://grafana.com \
+  -e GF_GRAFANA_COM_API_URL=https://grafana.com/api \
+  dockette/grafana:13.4.1
+```
 
 Do not set `GF_PATHS_PLUGINS` to a different path. If you do, Grafana does not find the plugins.
 
